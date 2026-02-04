@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Virtual Classroom</title>
+
+<style>
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#7a809b,#764ba2);
+  margin:0;
+  padding:0;
+  color:rgb(218, 198, 198);
+}
+
+.container{
+  max: width 1000px;
+  margin:auto;
+  padding:20px;
+}
+
+.role-box{
+  text-align:center;
+  margin-top:120px;
+  animation: fadeIn 1s;
+}
+
+.role-box button{
+  padding:15px 25px;
+  margin:10px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:white;
+  color:#333;
+  transition:.3s;
+}
+
+.role-box button:hover{
+  transform:scale(1.1);
+}
+
+.hidden{display:none;}
+
+.classroom{
+  animation: slideUp 1s;
+}
+
+header{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap:15px;
+}
+
+.card{
+  background:rgb(218, 201, 201);
+  color:#333;
+  border-radius:15px;
+  padding:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.card h3{
+  margin-top:0;
+}
+
+input,button{
+  padding:10px;
+  margin-top:5px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+.card button{
+  background:#667eea;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+.card button:hover{
+  opacity:.8;
+}
+
+.chat-box{
+  height:120px;
+  overflow-y:auto;
+  border:1px solid #ccc;
+  padding:5px;
+  margin-bottom:5px;
+}
+
+canvas{
+  border:2px dashed #667eea;
+  border-radius:10px;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes slideUp{
+  from{transform:translateY(50px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Role Selection -->
+<div class="role-box" id="roleBox">
+  <h1>🎓 Virtual Classroom</h1>
+  <p>Select your role</p>
+  <button onclick="setRole('Teacher')">👩‍🏫 Teacher</button>
+  <button onclick="setRole('Student')">🎒 Student</button>
+</div>
+
+<!-- Classroom -->
+<div class="classroom hidden" id="classroom">
+
+<header>
+  <h1>📚 Virtual Classroom</h1>
+  <p id="roleText"></p>
+</header>
+
+<div class="grid">
+
+  <!-- Announcement -->
+  <div class="card">
+    <h3>📢 Announcements</h3>
+    <input id="announceInput" placeholder="Write announcement">
+    <button onclick="postAnnouncement()">Post</button>
+    <ul id="announceList"></ul>
+  </div>
+
+  <!-- Chat -->
+  <div class="card">
+    <h3>💬 Chat</h3>
+    <div class="chat-box" id="chatBox"></div>
+    <input id="chatInput" placeholder="Type message">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <!-- Assignment -->
+  <div class="card">
+    <h3>📂 Assignment</h3>
+    <input type="file" id="fileInput">
+    <button onclick="uploadFile()">Upload</button>
+    <ul id="fileList"></ul>
+  </div>
+
+  <!-- Whiteboard -->
+  <div class="card">
+    <h3>📝 Whiteboard</h3>
+    <canvas id="board" width="250" height="180"></canvas><br>
+    <button onclick="clearBoard()">Clear</button>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
